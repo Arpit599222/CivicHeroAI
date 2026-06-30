@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# CivicHeroAI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+CivicHeroAI is a modern, AI-powered community civic reporting and engagement platform. It allows citizens to report local infrastructure issues (like potholes, broken streetlights, or trash accumulation), track issue progress, view reports on an interactive map, and earn badges or points for contributing to their communities.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive Dashboard**: View recent issues, stats, and active reporters.
+- **Report Issues**: Form to easily report new civic issues with descriptions, categories, severity, and photo uploads.
+- **Interactive Issue Map**: View all reported issues dynamically mapped based on their location.
+- **Community Leaderboard**: Gamification tracking points and badges earned by civic-minded citizens.
+- **Analytics & Insights**: Graphical representation of issue statuses, category distributions, and monthly reports.
+- **User Authentication**: Integrated with Supabase Auth for secure login and registration.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend Framework**: React with TypeScript and Vite
+- **Styling**: Tailwind CSS
+- **Database / Backend**: Supabase
+- **Icons**: Lucide React
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### 1. Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) installed.
+
+### 2. Installation
+
+Clone this repository and install the dependencies:
+
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 3. Environment Variables Setup
+
+The application communicates with Supabase. To configure it:
+
+1. Copy `.env.example` to create a `.env` file:
+   ```bash
+   cp .env.example .env
+   ```
+2. Open `.env` and fill in your Supabase connection parameters:
+   ```env
+   VITE_SUPABASE_URL=https://your-supabase-url.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   ```
+
+### 4. Running the App Locally
+
+To start the development server:
+
+```bash
+npm run dev
+```
